@@ -1,5 +1,5 @@
-const TELEGRAM_BOT_TOKEN = 'REMOVED_TELEGRAM_TOKEN';
-const TELEGRAM_CHAT_ID = 'REMOVED_CHAT_ID';
+const TELEGRAM_BOT_TOKEN = '...';
+const TELEGRAM_CHAT_ID = '...5';
 
 document.addEventListener('DOMContentLoaded', function() {
 
