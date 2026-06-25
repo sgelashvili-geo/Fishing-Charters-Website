@@ -1,13 +1,40 @@
+const TELEGRAM_BOT_TOKEN = 'REMOVED_TELEGRAM_TOKEN';
+const TELEGRAM_CHAT_ID = 'REMOVED_CHAT_ID';
+
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('The document has been loaded!');
-    
+
+    // ===== Helper: scroll past fixed header =====
+    function scrollToSection(id) {
+        const target = document.getElementById(id);
+        if (!target) return;
+        const header = document.querySelector('.header');
+        const headerHeight = header ? header.offsetHeight : 0;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+        window.scrollTo({ top, behavior: 'smooth' });
+    }
+
     // ===== Hero Button Click =====
     const heroButton = document.getElementById('heroButton');
     if (heroButton) {
         heroButton.addEventListener('click', function() {
-            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            scrollToSection('booking');
         });
     }
+
+    // ===== Smooth Scrolling for Navigation Links =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href !== '#') {
+                const id = href.replace('#', '');
+                const target = document.getElementById(id);
+                if (target) {
+                    e.preventDefault();
+                    scrollToSection(id);
+                }
+            }
+        });
+    });
 
     // ===== Gallery Filter Functionality =====
     const filterBtns = document.querySelectorAll('.filter-btn');
@@ -17,11 +44,9 @@ document.addEventListener('DOMContentLoaded', function() {
         btn.addEventListener('click', function() {
             const filterValue = this.getAttribute('data-filter');
 
-            // Update active button
             filterBtns.forEach(b => b.classList.remove('active'));
             this.classList.add('active');
 
-            // Filter gallery items
             galleryItems.forEach(item => {
                 if (filterValue === 'all') {
                     item.classList.remove('hidden');
@@ -37,64 +62,79 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // ===== Booking Form Submission =====
+    // ===== Booking Form Submission → Telegram =====
     const bookingForm = document.getElementById('bookingForm');
     const successMessage = document.getElementById('successMessage');
+    const submitBtn = bookingForm ? bookingForm.querySelector('button[type="submit"]') : null;
 
     if (bookingForm) {
-        bookingForm.addEventListener('submit', function(e) {
+        bookingForm.addEventListener('submit', async function(e) {
             e.preventDefault();
 
-            // Get form values
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
+            const name    = document.getElementById('name').value.trim();
+            const phone   = document.getElementById('phone').value.trim();
             const service = document.getElementById('service').value;
-            const date = document.getElementById('date').value;
-            const people = document.getElementById('people').value;
-            const message = document.getElementById('message').value;
+            const date    = document.getElementById('date').value;
+            const people  = document.getElementById('people').value;
+            const message = document.getElementById('message').value.trim();
 
-            // Validate form
             if (!name || !phone || !service || !date || !people) {
                 alert('Please fill in all required fields!');
                 return;
             }
 
-            // Show success message
-            successMessage.style.display = 'block';
-            bookingForm.style.display = 'none';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+            }
 
-            // Log form data (in real app, send to server)
-            console.log('Booking Request:', {
-                name: name,
-                phone: phone,
-                service: service,
-                date: date,
-                people: people,
-                message: message
-            });
+            const text =
+                `📋 *New Booking Request*\n` +
+                `👤 Name: ${name}\n` +
+                `📞 Phone: ${phone}\n` +
+                `🎣 Service: ${service}\n` +
+                `📅 Date: ${date}\n` +
+                `👥 People: ${people}` +
+                (message ? `\n💬 Notes: ${message}` : '');
 
-            // Reset after 3 seconds
-            setTimeout(function() {
-                bookingForm.reset();
-                bookingForm.style.display = 'block';
-                successMessage.style.display = 'none';
-            }, 3000);
-        });
-    }
+            try {
+                const res = await fetch(
+                    `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: TELEGRAM_CHAT_ID,
+                            text: text,
+                            parse_mode: 'Markdown'
+                        })
+                    }
+                );
 
-    // ===== Smooth Scrolling for Navigation Links =====
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
-            if (href !== '#') {
-                const target = document.querySelector(href);
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({
-                        behavior: 'smooth'
-                    });
+                const data = await res.json();
+
+                if (data.ok) {
+                    successMessage.style.display = 'block';
+                    bookingForm.style.display = 'none';
+
+                    setTimeout(function() {
+                        bookingForm.reset();
+                        bookingForm.style.display = 'block';
+                        successMessage.style.display = 'none';
+                    }, 4000);
+                } else {
+                    throw new Error(data.description || 'Telegram API error');
+                }
+            } catch (err) {
+                console.error('Telegram send error:', err);
+                alert('Ошибка отправки: ' + err.message);
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Request';
                 }
             }
         });
-    });
+    }
+
 });
