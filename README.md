@@ -4,13 +4,12 @@ Welcome to <em>NY Bad Intentions Fishing Charters!</em> <br>
 This website offers fishing charters in Brooklyn, NY. Licensed captain Myles and his friend Yasha will guide you through Brooklyn’s coastal waters and show you where the fish are hiding. 
 
 ![Fishing Banner](https://via.placeholder.com/1200x400?text=Fishing+Charters)  
-*(Замени на свою красивую картинку позже)*
+*(Заменить на картинку)*
 
 ## About Project
 
 Convinient and simple website for those who wants to do:
-- Sea Fishing
-- Chartervtrips
+- Charter Trips
 
 ## General Sections
 
@@ -45,7 +44,7 @@ Convinient and simple website for those who wants to do:
 
 **Связаться с нами:**
 - Email: info@fishingcharters.com
-- Телефон: +995 ___ __ __
+- Телефон: +1 ___ __ __
 - Instagram / Facebook
 
 ---
