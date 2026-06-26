@@ -13,6 +13,25 @@ document.addEventListener('DOMContentLoaded', function() {
         window.scrollTo({ top, behavior: 'smooth' });
     }
 
+    // ===== Burger Menu =====
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+
+    if (burger) {
+        burger.addEventListener('click', function() {
+            burger.classList.toggle('open');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close menu when link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                burger.classList.remove('open');
+                navLinks.classList.remove('open');
+            });
+        });
+    }
+
     // ===== Hero Button Click =====
     const heroButton = document.getElementById('heroButton');
     if (heroButton) {
@@ -89,27 +108,23 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             const text =
-                `📋 *New Booking Request*\n` +
+                `📋 New Booking Request\n` +
                 `👤 Name: ${name}\n` +
                 `📞 Phone: ${phone}\n` +
                 `🎣 Service: ${service}\n` +
                 `📅 Date: ${date}\n` +
-                `👥 People: ${people}` +
-                (message ? `\n💬 Notes: ${message}` : '');
+                `👥 People: ${people}\n` +
+                (message ? `💬 Notes: ${message}` : '');
 
             try {
-                const res = await fetch(
-                    `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
-                    {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            chat_id: TELEGRAM_CHAT_ID,
-                            text: text,
-                            parse_mode: 'Markdown'
-                        })
-                    }
-                );
+                const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: text
+                    })
+                });
 
                 const data = await res.json();
 
@@ -123,11 +138,11 @@ document.addEventListener('DOMContentLoaded', function() {
                         successMessage.style.display = 'none';
                     }, 4000);
                 } else {
-                    throw new Error(data.description || 'Telegram API error');
+                    throw new Error(data.description || 'Telegram error');
                 }
             } catch (err) {
-                console.error('Telegram send error:', err);
-                alert('Ошибка отправки: ' + err.message);
+                console.error('Error:', err);
+                alert('Error sending: ' + err.message);
             } finally {
                 if (submitBtn) {
                     submitBtn.disabled = false;
