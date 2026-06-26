@@ -391,33 +391,73 @@ body {
 }
 
 
+/* ===== Burger — не используется ===== */
+.burger {
+    display: none;
+}
+
+/* ===== Mobile: двухуровневый навбар ===== */
 @media (max-width: 768px) {
+
+    /* Уровень 1: логотип + Уровень 2: ссылки — вертикальный стек */
     .navbar {
-        padding: 0.8rem 1rem;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+        gap: 0;
     }
 
     .logo {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
+        white-space: nowrap;
+        padding: 0.75rem 1.2rem;
+        border-bottom: 1px solid var(--border);
+        line-height: 1.4;
     }
 
+    /* Ссылки в одну горизонтальную линию со скроллом */
     .nav_links {
-        gap: 1.4rem;
-        font-size: 0.9rem;
+        display: flex !important;
+        flex-direction: row;
+        gap: 0;
+        list-style: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0 0.5rem;
+        white-space: nowrap;
     }
-    
+
+    .nav_links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav_links li {
+        flex-shrink: 0;
+    }
+
+    .nav_links a {
+        display: block;
+        padding: 0.7rem 0.9rem;
+        font-size: 0.9rem;
+        color: var(--text);
+        white-space: nowrap;
+    }
+
     .hero {
         margin-top: 0;
         padding-top: 0;
     }
 
     .hero h1 {
-        font-size: 3.3rem;
+        font-size: 2.8rem;
     }
 
     .hero p {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
     }
-    
+
     .section {
         padding: 80px 15px;
     }
@@ -445,20 +485,30 @@ body {
         padding: 2rem;
     }
 
+    .price-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
     .price-table th, .price-table td {
         padding: 12px 10px;
         font-size: 0.9rem;
+        white-space: nowrap;
     }
 }
 
 @media (max-width: 480px) {
-    .nav_links {
-        gap: 1rem;
-        font-size: 0.85rem;
+    .logo {
+        font-size: 1rem;
     }
 
     .hero h1 {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
     }
 
     .gallery-grid {
@@ -472,5 +522,9 @@ body {
 
     .section {
         padding: 60px 15px;
+    }
+
+    .booking-form {
+        padding: 1.5rem 1.2rem;
     }
 }
