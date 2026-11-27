@@ -3,50 +3,32 @@
 Welcome to <em>NY Bad Intentions Fishing Charters!</em> <br>
 This website offers fishing charters in Brooklyn, NY. Licensed captain Myles and his friend Yasha will guide you through Brooklyn’s coastal waters and show you where the fish are hiding. 
 
-![Fishing Banner](https://via.placeholder.com/1200x400?text=Fishing+Charters)  
-*(Заменить на картинку)*
 
 ## About Project
 
-Convinient and simple website for those who wants to do:
-- Charter Trips
+This website was created for educational purposes to help me practice my programming skills and gain new knowledge.
 
 ## General Sections
 
-- **Main** — яркое приветствие и преимущества
-- **Наши лодки** — каталог судов
-- **Туры и цены** — актуальные предложения
-- **Галерея** — фото с рыбалок
-- **Контакты** — как с нами связаться
+- **Home page** — Introduction and short description. 
+- **Gallery** — catalog photos (catches, boat and crew). 
+- **Pulaski** — Trip to Pulaski, NY.  
+- **About** — About Captain Myles.
+- **Services** — Offers and types of trips.
+- **Price** — Price information.
+- **Book a Charter** — Booking a trip through a form connected to a Telegram bot. As soon as a customer fills out the form and clicks the “Submit Request” button, I receive a notification on Telegram with all the information the user entered and submitted. 
+- **Contact** — Phone number, Instagram page and address. 
 
-## Технологии
+## Technology
 
-- HTML5
-- CSS3
+- HTML
+- CSS
 - JavaScript
-- Responsive дизайн (адаптив под телефоны)
+- Responsive design
+- Telegram Bot 
 
-## Как посмотреть сайт
+## Website Link 
 
-Вы можете открыть сайт прямо здесь:
+You can open the website here:
 
-→ **[Открыть сайт](my-website/index.html)** ←
-
-Или скачать весь проект и открыть файл `index.html`
-
-## Скоро будет
-
-- Полноценный GitHub Pages (живой сайт по красивой ссылке)
-- Онлайн-бронирование
-- Многоязычная версия
-
----
-
-**Связаться с нами:**
-- Email: info@fishingcharters.com
-- Телефон: +1 ___ __ __
-- Instagram / Facebook
-
----
-
-*Made with ❤️ for great fishing experiences*
+→ **[Open](my-website/index.html)** ←
