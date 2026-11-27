@@ -31,4 +31,4 @@ This website was created for educational purposes to help me practice my program
 
 You can open the website here:
 
-→ **[Open](my-website/index.html)** ←
+→ **[Open](https://nybadintentions.gelashvili.pro)** ←
