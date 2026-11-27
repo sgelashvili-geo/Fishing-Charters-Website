@@ -4,37 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NY Bad Intentions Charters</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+<header class="header">
 <nav class="navbar">
     <div class="logo">
         <strong>NY Bad Intentions Fishing Charters</strong>
     </div>
     <ul class="nav_links" id="navLinks">
-        <li><a href="#home">Home</a></li>
+        <li><a href="index.html">Home</a></li>
         <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#prices">Prices</a></li>
-        <li><a href="#booking">Booking</a></li>
-        <li><a href="#contacts">Contacts</a></li>
+        <li><a href="pulaski.html">Pulaski</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#price">Price</a></li>
+        <li><a href="index.html#book">Book a Charter</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
     </ul>
 </nav>
+</header>
 
-    <section class="hero">
+    <section class="hero" id="home">
         <div class="hero-content">
-            <h1>Inshore Private Trips</h1>
+            <h1>Inshore and Offshore Private Trips</h1>
             <p>Fishing trips that actually catch fish - guided by Captain Myles who lives for it<br> Book your private adventure today</p>
-            <button class="cta-button" id="heroButton">Book Now</button>
+            <a class="cta-button" id="heroButton" href="#book">Book now</a>
         </div>
     </section>
-    
+
     <section id="about" class="section">
         <div class="container">
           <h2>About</h2>
-          <h3>Captain Myles Gindel<hr></h3>
-          <p>What's up there? I'm Myles!<br>* 7+ years of fishing experience.<br>* Coast Guard approved licensed Captain.<br>* Stripedbass | Bottomfishing | Fluke<br>
+          <h3>Captain Myles Gindel</h3>
+          <hr>
+          <p>What's up there? I'm Myles!<br>* 7+ years of fishing experience.<br>* Coast Guard approved licensed Captain.<br>* Striped Bass | Bottomfishing | Fluke | Tuna | Shark<br>
           <em><q>I know the tides, the seasons, and where the fish hide. More importantly, I know how to make sure you walk away happy — whether that's with a catch, a good laugh, or both.</q></em></p>
         </div>
     </section>
@@ -45,7 +49,16 @@
             <h2>Our Services</h2>
             <div class="services-grid">
                 <div class="service-card">
-                    <h3>Private Trip</h3>
+                    <h3>Private Inshore Trip</h3>
+                    <p><em>Description.</em></p>
+                    <ul>
+                        <li>Experience</li>
+                        <li>Equipment</li>
+                        <li>Video/Photo</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>Private Offshore Trip</h3>
                     <p><em>Description.</em></p>
                     <ul>
                         <li>Experience</li>
@@ -57,7 +70,9 @@
         </div>
     </section>
     
-    <section id="prices" class="section">
+    
+    
+    <section id="price" class="section">
         <div class="container">
             <h2>Price Information</h2>
             <table class="price-table">
@@ -71,17 +86,23 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Private Trip</td>
-                        <td>6 hours</td>
-                        <td>1</td>
-                        <td class="price">$149.99</td>
+                        <td data-label="Service">Private Inshore Trip</td>
+                        <td data-label="Duration">6 hours</td>
+                        <td data-label="People">1 person</td>
+                        <td class="price" data-label="Cost">$149.99</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Service">Private Offshore Trip</td>
+                        <td data-label="Duration">10 hours</td>
+                        <td data-label="People">1 person</td>
+                        <td class="price" data-label="Cost">$259.99</td>
                     </tr>
                 </tbody>
             </table>
         </div>
     </section>
     
-    <section id="booking" class="section section-alt">
+    <section id="book" class="section section-alt">
         <div class="container">
             <h2>Booking Form</h2>
             <div class="form-container">
@@ -101,7 +122,8 @@
                         <label for="service">Service *</label>
                         <select id="service" required>
                             <option value="">-- Choose service --</option>
-                            <option value="private-trip">Private Trip</option>
+                            <option value="private-inshore-trip">Private Inshore Trip</option>
+                            <option value="private-offshore-trip">Private Offshore Trip</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -122,24 +144,22 @@
         </div>
     </section>
     
-    <section id="contacts" class="section">
+    <section id="contact" class="section">
         <div class="container">
             <h2>Contacts</h2>
             <div class="contacts-grid">
                 <div class="contact-card">
                     <h3>Phone</h3>
-                    <p>+1 (XXX) XXX-XXXX</p>
-                    <a href="tel:+1XXXXXXXXXX"></a>
+                    <p><a href="tel:+19179751925">+1 (917) 975-1925</a></p>
                     <p>Myles Gindel</p>
                 </div>
                 <div class="contact-card">
                     <h3>Instagram</h3>
-                    <p>fv_bad_intentions</p>
-                    <a href="fv_bad_intentions"></a>
+                    <a href="https://www.instagram.com/fv_bad_intentions" target="_blank" rel="noopener noreferrer">fv_bad_intentions</a>
                 </div>
                 <div class="contact-card">
                     <h3>Address</h3>
-                    <p>Coney Island<br>Brooklyn, NY</p>
+                    <p>Howard Beach<br>Brooklyn, NY</p>
                 </div>
             </div>
         </div>
@@ -149,6 +169,6 @@
         <p>&copy; 2026 NY Bad Intentions Fishing Charters<br>All Rights Reserved</p>
     </footer> 
     
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>
