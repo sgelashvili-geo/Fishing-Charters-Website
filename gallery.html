@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery - NY Bad Intentions Fishing Charters</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="header">
@@ -12,15 +12,16 @@
       <div class="logo">
         <strong>NY Bad Intentions Fishing Charters</strong>
       </div>
-      <ul class="nav_links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="gallery.html" class="active">Gallery</a></li>
-          <li><a href="index.html#about">About</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="index.html#prices">Prices</a></li>
-          <li><a href="index.html#booking">Booking</a></li>
-          <li><a href="index.html#contacts">Contacts</a></li>
-        </ul>
+      <ul class="nav_links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="pulaski.html">Pulaski</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#price">Price</a></li>
+        <li><a href="index.html#book">Book a Charter</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
     </nav>
   </header>
 
@@ -35,85 +36,159 @@
               <button class="filter-btn" data-filter="crew">Crew</button>
           </div>
 
-          <div class="gallery-grid">
-              <!-- Captain -->
+          <div class="gallery-grid gallery-page-scroll">
+              <!-- Crew -->
               <div class="gallery-item" data-category="crew">
-                  <img src="captain.jpg" alt="Captain Myles">
-                  <div class="gallery-overlay"><p>Captain Myles</p></div>
+                  <img src="captain.jpg" alt="Captain Myles" loading="lazy">
               </div>
+
               <div class="gallery-item" data-category="crew">
-                  <img src="captain2.jpg" alt="Captain Myles">
-                  <div class="gallery-overlay"><p>Captain Myles</p></div>
+                  <img src="captain2.jpg" alt="Captain Myles" loading="lazy">
               </div>
+
               <div class="gallery-item" data-category="crew">
-                  <img src="Yasha.jpg" alt="Yasha">
-                  <div class="gallery-overlay"><p>Yasha</p></div>
+                  <img src="Yasha.jpg" alt="Yasha" loading="lazy">
               </div>
+
               <div class="gallery-item" data-category="crew">
-                  <img src="Sofia.jpg" alt="Sofia">
-                  <div class="gallery-overlay"><p>Sofia</p></div>
+                  <img src="Sofia.jpg" alt="Sofia" loading="lazy">
               </div>
-              
 
               <!-- Boat -->
               <div class="gallery-item" data-category="boat">
-                  <img src="boat1.jpg" alt="Our boat">
-                  <div class="gallery-overlay"><p>Our Boat</p></div>
+                  <img src="boat1.jpg" alt="Our boat" loading="lazy">
               </div>
+
               <div class="gallery-item" data-category="boat">
-                  <img src="boat2.jpg" alt="Boat 2">
-                  <div class="gallery-overlay"><p>Our Boat</p></div>
+                  <img src="boat2.jpg" alt="Our boat" loading="lazy">
               </div>
 
               <!-- Catches -->
               <div class="gallery-item" data-category="catches">
-                  <img src="catch2.jpg" alt="Big catch">
-                  <div class="gallery-overlay"><p>Big Catch</p></div>
+                  <img src="catch2.jpg" alt="Big catch" loading="lazy">
+                  <p class="gallery-caption">Striped Bass</p>
               </div>
+
               <div class="gallery-item" data-category="catches">
-                  <img src="catch1.jpg" alt="Baby Catch">
-                  <div class="gallery-overlay"><p>Baby Catch</p></div>
+                  <img src="catch1.jpg" alt="Baby Catch" loading="lazy">
+                  <p class="gallery-caption">Striped Bass</p>
               </div>
+
               <div class="gallery-item" data-category="catches">
-                  <img src="catch9.jpg" alt="Catch">
-                  <div class="gallery-overlay"><p>Catch</p></div>
+                  <img src="catch9.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Striped Bass</p>
               </div>
+
               <div class="gallery-item" data-category="catches">
-                  <img src="catch3.jpg" alt="Catch">
-                  <div class="gallery-overlay"><p>Catch</p></div>
+                  <img src="catch3.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Striped Bass</p>
               </div>
+
               <div class="gallery-item" data-category="catches">
-                  <img src="catch4.jpg" alt="Catch">
-                  <div class="gallery-overlay"><p>Catch</p></div>
+                  <img src="catch4.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Striped Bass</p>
               </div>
+
               <div class="gallery-item" data-category="catches">
-                  <img src="catch5.jpg" alt="Catch">
-                  <div class="gallery-overlay"><p>Catch</p></div>
+                  <img src="catch5.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Striped Bass</p>
               </div>
+
               <div class="gallery-item" data-category="catches">
-                  <img src="catch7.jpg" alt="Catch">
-                  <div class="gallery-overlay"><p>Catch</p></div>
+                  <img src="catch7.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Striped Bass</p>
               </div>
+
               <div class="gallery-item" data-category="catches">
-                  <img src="catch8.jpg" alt="Catch">
-                  <div class="gallery-overlay"><p>Catch</p></div>
+                  <img src="catch8.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Striped Bass</p>
               </div>
+
               <div class="gallery-item" data-category="catches">
-                  <img src="catch10.jpg" alt="Catch">
-                  <div class="gallery-overlay"><p>Catch</p></div>
+                  <img src="catch10.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Striped Bass</p>
               </div>
+
               <div class="gallery-item" data-category="catches">
-                  <img src="catch11.jpg" alt="Catch">
-                  <div class="gallery-overlay"><p>Catch</p></div>
+                  <img src="catch11.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Striped Bass</p>
               </div>
+
               <div class="gallery-item" data-category="catches">
-                  <img src="catch12.jpg" alt="Catch">
-                  <div class="gallery-overlay"><p>Catch</p></div>
+                  <img src="catch12.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Striped Bass</p>
               </div>
+
               <div class="gallery-item" data-category="catches">
-                  <img src="catch13.jpg" alt="Catch">
-                  <div class="gallery-overlay"><p>Catch</p></div>
+                  <img src="catch13.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Striped Bass</p>
               </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="catch14.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Bluefin Tuna</p>
+              </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="catch15.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Tuna</p>
+              </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="catch16.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Fluke</p>
+              </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="catch17.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Fluke</p>
+              </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="catch18.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Fluke</p>
+              </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="catch19.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Fluke</p>
+              </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="catch20.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Bluefin Tuna &amp; Bonito</p>
+              </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="catch21.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Bonito</p>
+              </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="catch22.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Bluefin Tuna &amp; Cobia</p>
+              </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="catch23.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Bonito</p>
+              </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="pulaski4.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Wild Salmon</p>
+              </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="pulaski5.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Wild Salmon</p>
+              </div>
+
+              <div class="gallery-item" data-category="catches">
+                  <img src="pulaski6.jpg" alt="Catch" loading="lazy">
+                  <p class="gallery-caption">Wild Salmon</p>
+              </div>
+
           </div>
       </div>
   </section>
@@ -122,6 +197,6 @@
       <p>&copy; 2026 NY Bad Intentions Fishing Charters<br>All Rights Reserved</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
