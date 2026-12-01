@@ -1,0 +1,9 @@
+services:
+  website:
+    build: .
+    container_name: fishing-charters-website
+    restart: unless-stopped
+    ports:
+      - "8080:8080"          # host:container — change the left side if 8080 is taken
+    env_file:
+      - .env                 # holds TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID (never committed)

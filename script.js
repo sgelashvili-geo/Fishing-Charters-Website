@@ -1,6 +1,3 @@
-const TELEGRAM_BOT_TOKEN = '...';
-const TELEGRAM_CHAT_ID = '...';
-
 document.addEventListener('DOMContentLoaded', function () {
 
     // ===== Smooth scroll helper =====
@@ -134,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
             now.toISOString().slice(0, 10);
     }
 
-    // ===== Booking Form → Telegram =====
+    // ===== Booking Form → /api/booking (server forwards to Telegram) =====
     if (bookingForm) {
         bookingForm.addEventListener(
             'submit',
@@ -155,11 +152,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 const serviceValue =
                     serviceSelect.value;
 
-                const serviceName =
-                    serviceSelect.options[
-                        serviceSelect.selectedIndex
-                    ].text;
-
                 const date =
                     document.getElementById('date')
                         .value;
@@ -171,6 +163,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 const message =
                     document.getElementById('message')
                         .value.trim();
+
+                // Hidden anti-spam field (bots fill it, people don't)
+                const websiteInput =
+                    document.getElementById('website');
 
                 if (
                     !name ||
@@ -190,46 +186,32 @@ document.addEventListener('DOMContentLoaded', function () {
                     submitBtn.textContent = 'Sending...';
                 }
 
-                const text =
-                    `📋 New Booking Request\n` +
-                    `👤 Name: ${name}\n` +
-                    `📞 Phone: ${phone}\n` +
-                    `🎣 Service: ${serviceName}\n` +
-                    `📅 Date: ${date}\n` +
-                    `👥 People: ${people}\n` +
-                    (
-                        message
-                            ? `💬 Notes: ${message}`
-                            : ''
-                    );
-
                 try {
-                    const res = await fetch(
-                        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
-                        {
-                            method: 'POST',
+                    const res = await fetch('/api/booking', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name: name,
+                            phone: phone,
+                            service: serviceValue,
+                            date: date,
+                            people: people,
+                            message: message,
+                            website: websiteInput ? websiteInput.value : ''
+                        })
+                    });
 
-                            headers: {
-                                'Content-Type':
-                                    'application/json'
-                            },
+                    const data = await res.json().catch(function () {
+                        // Non-JSON reply: request didn't reach server.js
+                        // (e.g. reverse proxy points to a different server).
+                        console.error('Booking API returned non-JSON, HTTP ' + res.status);
+                        return {};
+                    });
 
-                            body: JSON.stringify({
-                                chat_id:
-                                    TELEGRAM_CHAT_ID,
-
-                                text: text
-                            })
-                        }
-                    );
-
-                    const data =
-                        await res.json();
-
-                    if (!data.ok) {
+                    if (!res.ok || !data.ok) {
                         throw new Error(
-                            data.description ||
-                            'Telegram error'
+                            data.error ||
+                            'Could not send your request. Please try again or call us.'
                         );
                     }
 
@@ -259,10 +241,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         err
                     );
 
-                    alert(
-                        'Error sending: ' +
-                        err.message
-                    );
+                    alert(err.message);
 
                 } finally {
                     if (submitBtn) {

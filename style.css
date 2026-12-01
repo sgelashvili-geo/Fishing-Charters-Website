@@ -719,3 +719,12 @@ a.cta-button {
         font-size: 0.85rem;
     }
 }
+
+/* Hidden anti-spam honeypot field on the booking form */
+.form-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
