@@ -80,7 +80,7 @@ body {
     min-height: calc(100vh - 72px);
     margin-top: 72px;
     background: linear-gradient(rgba(15, 22, 37, 0.78), rgba(15, 22, 37, 0.88)),
-                url('background.jpg') center/cover no-repeat;
+                url('photos/background.jpg') center/cover no-repeat;
     display: flex;
     align-items: center;
     text-align: center;
